@@ -409,8 +409,6 @@ docker compose down --volumes --remove-orphans
 
 Bagian B menerapkan pipeline centralized logging pada aplikasi PMB. Pengujian berfokus pada keterhubungan service, pencatatan event aplikasi, penelusuran transaksi melalui `request_id`, simulasi kegagalan, serta pemulihan setelah gangguan.
 
-> **Catatan kelengkapan sumber:** Sumber laporan yang tersedia memuat ringkasan skenario dan pemetaan bukti Bagian B, tetapi tidak memuat rincian command atau isi script untuk setiap langkah 3.16–3.26. Karena itu, bagian berikut merapikan urutan aktivitas berdasarkan bukti pengujian yang tercantum tanpa menambahkan command yang tidak tersedia.
-
 ### 3.16 Persiapan Konfigurasi dan Validasi Lingkungan PMB
 
 Menyiapkan konfigurasi lingkungan aplikasi PMB serta melakukan validasi terhadap konfigurasi dan berkas pendukung sebelum seluruh service dijalankan.
