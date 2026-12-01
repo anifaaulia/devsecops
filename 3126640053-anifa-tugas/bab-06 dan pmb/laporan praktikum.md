@@ -659,17 +659,11 @@ Selain pemeriksaan pipeline dasar, implementasi PMB memerlukan pemeriksaan linta
 
 ### 6.1 Mengapa centralized logging diperlukan pada lingkungan container?
 
-Container memiliki karakteristik *ephemeral*, yaitu dapat dibuat, dihentikan, dan dihapus dalam waktu singkat. Apabila log hanya disimpan di dalam container, data log berisiko ikut hilang ketika container dihapus.
-
-Centralized logging diperlukan untuk mengumpulkan log dari berbagai container ke dalam satu tempat penyimpanan terpusat. Dengan demikian, log tetap dapat diakses meskipun container sumber sudah tidak berjalan.
-
-Selain itu, centralized logging memudahkan proses debugging, monitoring, analisis kesalahan, dan audit karena informasi aktivitas sistem dapat ditelusuri melalui satu sumber data.
+Container memiliki karakteristik *ephemeral*, yaitu dapat dibuat, dihentikan, dan dihapus dalam waktu singkat. Apabila log hanya disimpan di dalam container, data log berisiko ikut hilang ketika container dihapus. Centralized logging diperlukan untuk mengumpulkan log dari berbagai container ke dalam satu tempat penyimpanan terpusat. Dengan demikian, log tetap dapat diakses meskipun container sumber sudah tidak berjalan. Selain itu, centralized logging memudahkan proses debugging, monitoring, analisis kesalahan, dan audit karena informasi aktivitas sistem dapat ditelusuri melalui satu sumber data.
 
 ### 6.2 Apa peran Docker Fluentd Logging Driver dan Fluent Bit dalam proses pengiriman log?
 
-Docker Fluentd Logging Driver berfungsi meneruskan log yang dihasilkan container melalui stdout dan stderr menuju collector Fluent Bit.
-
-Sementara itu, Fluent Bit bertugas menerima log, melakukan pemrosesan record, buffering, dan meneruskan data ke sistem penyimpanan, yaitu PostgreSQL.
+Docker Fluentd Logging Driver berfungsi meneruskan log yang dihasilkan container melalui stdout dan stderr menuju collector Fluent Bit. Sementara itu, Fluent Bit bertugas menerima log, melakukan pemrosesan record, buffering, dan meneruskan data ke sistem penyimpanan, yaitu PostgreSQL.
 
 Pada praktikum ini, alur pengiriman log adalah:
 
@@ -679,25 +673,11 @@ Docker Engine menjalankan proses pengiriman melalui logging driver. Oleh karena 
 
 ### 6.3 Mengapa PostgreSQL menggunakan tipe data JSONB untuk menyimpan log?
 
-JSONB digunakan karena data log memiliki struktur yang terdiri atas beberapa field, seperti timestamp, severity, service, event, dan informasi container.
-
-Dengan menggunakan JSONB, PostgreSQL dapat menyimpan record log dalam format terstruktur dan mendukung pencarian berdasarkan field tertentu.
-
-Selain itu, PostgreSQL menyediakan indeks GIN yang dapat membantu mempercepat pencarian dan analisis data JSONB.
-
-Pada praktikum ini, record log disimpan pada tabel `logs.fluentbit` dengan tiga kolom utama, yaitu `tag`, `time`, dan `data`.
+JSONB digunakan karena data log memiliki struktur yang terdiri atas beberapa field, seperti timestamp, severity, service, event, dan informasi container. Dengan menggunakan JSONB, PostgreSQL dapat menyimpan record log dalam format terstruktur dan mendukung pencarian berdasarkan field tertentu. Selain itu, PostgreSQL menyediakan indeks GIN yang dapat membantu mempercepat pencarian dan analisis data JSONB. Pada praktikum ini, record log disimpan pada tabel `logs.fluentbit` dengan tiga kolom utama, yaitu `tag`, `time`, dan `data`.
 
 ### 6.4 Apa fungsi filesystem buffering pada Fluent Bit ketika PostgreSQL tidak tersedia?
 
-Filesystem buffering berfungsi menyimpan sementara data log pada media penyimpanan ketika tujuan pengiriman, yaitu PostgreSQL, sedang mengalami gangguan atau tidak dapat diakses.
-
-Dengan mekanisme ini, Fluent Bit tetap dapat menerima log dan menahan data sementara pada buffer sebelum mencoba mengirimkannya kembali ketika PostgreSQL sudah pulih.
-
-Pada praktikum ini, pengujian dilakukan dengan menghentikan PostgreSQL sementara, menjalankan log generator, kemudian menyalakan kembali PostgreSQL.
-
-Setelah backend kembali tersedia, Fluent Bit melakukan retry untuk mengirimkan data yang sebelumnya tertahan.
-
-Namun, filesystem buffering belum menjamin mekanisme *exactly-once*. Proses retry dapat menyebabkan duplikasi data, sedangkan buffer yang penuh atau penghentian proses secara paksa tetap berisiko menyebabkan kehilangan event.
+Filesystem buffering berfungsi menyimpan sementara data log pada media penyimpanan ketika tujuan pengiriman, yaitu PostgreSQL, sedang mengalami gangguan atau tidak dapat diakses. Dengan mekanisme ini, Fluent Bit tetap dapat menerima log dan menahan data sementara pada buffer sebelum mencoba mengirimkannya kembali ketika PostgreSQL sudah pulih. Pada praktikum ini, pengujian dilakukan dengan menghentikan PostgreSQL sementara, menjalankan log generator, kemudian menyalakan kembali PostgreSQL. Setelah backend kembali tersedia, Fluent Bit melakukan retry untuk mengirimkan data yang sebelumnya tertahan. Namun, filesystem buffering belum menjamin mekanisme *exactly-once*. Proses retry dapat menyebabkan duplikasi data, sedangkan buffer yang penuh atau penghentian proses secara paksa tetap berisiko menyebabkan kehilangan event.
 
 ### 6.5 Bagaimana cara memastikan sistem centralized logging berjalan dengan baik dan aman?
 
@@ -714,27 +694,15 @@ Dengan melakukan pemeriksaan tersebut, sistem dapat dipastikan mampu mengumpulka
 
 ### 6.6 Mengapa Request ID diperlukan pada aplikasi PMB yang terdiri atas beberapa service?
 
-Request ID berfungsi sebagai correlation ID untuk menghubungkan event yang dihasilkan oleh beberapa service dalam satu transaksi.
-
-Pada aplikasi PMB, ID yang sama diteruskan dari `registration-api` ke `auth-service`, disimpan pada data pendaftaran, lalu digunakan kembali oleh `verification-worker`.
-
-Dengan demikian, urutan aktivitas dapat ditelusuri dan kronologi transaksi dapat direkonstruksi meskipun event berasal dari service yang berbeda.
+Request ID berfungsi sebagai correlation ID untuk menghubungkan event yang dihasilkan oleh beberapa service dalam satu transaksi. Pada aplikasi PMB, ID yang sama diteruskan dari `registration-api` ke `auth-service`, disimpan pada data pendaftaran, lalu digunakan kembali oleh `verification-worker`. Dengan demikian, urutan aktivitas dapat ditelusuri dan kronologi transaksi dapat direkonstruksi meskipun event berasal dari service yang berbeda.
 
 ### 6.7 Mengapa data sensitif perlu disamarkan sebelum disimpan sebagai log?
 
-Log dapat digunakan untuk debugging dan audit, tetapi juga berpotensi menjadi sumber kebocoran informasi. Password, token, cookie, session, dan data pribadi tidak diperlukan untuk memahami sebagian besar alur operasional.
-
-Karena itu, aplikasi PMB menerapkan redaksi pada field sensitif dan tidak memasukkan nama maupun email pendaftar ke dalam log. Pencatatan menggunakan referensi seperti `user_ref`, `registration_id`, dan `program`.
+Log dapat digunakan untuk debugging dan audit, tetapi juga berpotensi menjadi sumber kebocoran informasi. Password, token, cookie, session, dan data pribadi tidak diperlukan untuk memahami sebagian besar alur operasional. Karena itu, aplikasi PMB menerapkan redaksi pada field sensitif dan tidak memasukkan nama maupun email pendaftar ke dalam log. Pencatatan menggunakan referensi seperti `user_ref`, `registration_id`, dan `program`.
 
 ### 6.8 Apa yang dapat dipelajari dari skenario baseline, failure injection, dan recovery?
 
-Skenario baseline memverifikasi bahwa alur pendaftaran normal dapat menghasilkan status `VERIFIED`.
-
-Failure injection menguji kemampuan aplikasi dan pipeline dalam mencatat gangguan, yang pada pengujian menghasilkan status `FAILED`.
-
-Skenario recovery kemudian memverifikasi bahwa aplikasi dapat memproses transaksi kembali setelah kondisi dipulihkan.
-
-Ketiga skenario tersebut membantu membedakan perilaku normal, kegagalan, dan pemulihan sistem.
+Skenario baseline memverifikasi bahwa alur pendaftaran normal dapat menghasilkan status `VERIFIED`. Failure injection menguji kemampuan aplikasi dan pipeline dalam mencatat gangguan, yang pada pengujian menghasilkan status `FAILED`. Skenario recovery kemudian memverifikasi bahwa aplikasi dapat memproses transaksi kembali setelah kondisi dipulihkan. Ketiga skenario tersebut membantu membedakan perilaku normal, kegagalan, dan pemulihan sistem.
 
 ---
 
