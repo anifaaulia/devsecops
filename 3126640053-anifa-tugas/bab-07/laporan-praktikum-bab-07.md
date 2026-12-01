@@ -851,4 +851,3 @@ Berdasarkan praktikum Bab 7 mengenai Monitoring Infrastruktur dan Container meng
 
 7. Integrasi Grafana dengan PostgreSQL dari praktikum Bab 6 dapat digunakan sebagai pengembangan tambahan untuk menggabungkan informasi metrik dan log dalam satu platform. Penggunaan akun read-only membantu membatasi hak akses terhadap database.
 
-Dengan demikian, praktikum ini memberikan pemahaman mengenai pembangunan sistem monitoring infrastruktur dan container, mulai dari konfigurasi Prometheus dan exporter, pengolahan metrik menggunakan PromQL, pembuatan dashboard Grafana, hingga pengujian alert untuk mendeteksi kondisi gangguan dan penggunaan resource yang berlebihan.
