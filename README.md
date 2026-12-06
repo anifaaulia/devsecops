@@ -34,7 +34,7 @@ Kolom "Minggu" menunjukkan pemetaan ke RPS. Minggu 8 (UTS) dan Minggu 16 (UAS) t
 | 3 | [Docker Network, Volume, Bind Mount, tmpfs, dan Compose](bab-03.md) | 3 | [Laporan Bab 3](3126640053-anifa-tugas/bab-03/laporanpraktikum.md) |
 | 4 | [Web Service Container: Apache, Nginx, Reverse Proxy, dan TLS](bab-04.md) | 4 | [Laporan Bab 4](3126640053-anifa-tugas/bab-04/laporanpraktikum.md) |
 | 5 | [Database Service di Docker: PostgreSQL](bab-05.md) | 5 | [Laporan Bab 5](3126640053-anifa-tugas/bab-05/laporanpraktikum.md) |
-| 6 | [Centralized Logging dengan Fluent Bit dan PostgreSQL](bab-06.md) | 6 | [Laporan Bab 6](3126640053-anifa-tugas/bab-06/laporanpraktikum.md) · [Bagian B: Implementasi PMB](3126640053-anifa-tugas/bab-06/laporanpraktikum.md#316-arsitektur-dan-katalog-event-aplikasi-pmb) |
+| 6 | [Centralized Logging dengan Fluent Bit dan PostgreSQL](bab-06.md) | 6 | [Laporan Bab 6](3126640053-anifa-tugas/bab-06%20dan%20pmb/laporanpraktikum.md) · [Bagian B: Implementasi PMB](3126640053-anifa-tugas/bab-06%20dan%20pmb/laporanpraktikum.md#316-arsitektur-dan-katalog-event-aplikasi-pmb) |
 | 7 | [Monitoring Resource dengan Prometheus, cAdvisor, Node Exporter, dan Grafana](bab-07.md) | 7 | [Laporan Bab 7](3126640053-anifa-tugas/bab-07/laporanpraktikum.md) |
 | 8 | [Docker Security: Hardening, Secrets, Trivy, dan Private Registry](bab-08.md) | 9 | [Laporan Bab 8](3126640053-anifa-tugas/bab-08/laporanpraktikum.md) |
 | 9 | [Identity and Access Management dengan Keycloak di Docker](bab-09.md) | 10 | - |
