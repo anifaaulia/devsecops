@@ -46,6 +46,7 @@ Kolom "Minggu" menunjukkan pemetaan ke RPS. Minggu 8 (UTS) dan Minggu 16 (UAS) t
 | 15 | [DAST, API Security Testing, dan Security Regression](bab-15.md) | 14 | - |
 | 16 | [Policy-as-Code, Runtime Security, dan Respons Insiden](bab-16.md) | 14 | - |
 | 17 | [Studi Kasus Terpadu: Platform Web Terkontainerisasi yang Aman dan Teramati](bab-17.md) | 15 | - |
+
 Catatan beban: Minggu 13 memadatkan tiga bab (11–13) dan Minggu 14 memadatkan dua bab (15–16). Pertimbangkan pembagian tugas/asesmen agar beban minggu tersebut proporsional.
 
 ## Struktur 16 Minggu (ringkas)
