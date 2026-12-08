@@ -11,3 +11,4 @@
 | 6 | [Centralized Logging dengan Fluent Bit dan PostgreSQL](bab-06.md) | 6 | [Laporan Bab 6](3126640053-anifa-tugas/bab-06%20dan%20pmb/laporanpraktikum.md) · [Bagian B: Implementasi PMB](3126640053-anifa-tugas/bab-06%20dan%20pmb/laporanpraktikum.md#316-arsitektur-dan-katalog-event-aplikasi-pmb) |
 | 7 | [Monitoring Resource dengan Prometheus, cAdvisor, Node Exporter, dan Grafana](bab-07.md) | 7 | [Laporan Bab 7](3126640053-anifa-tugas/bab-07/laporanpraktikum.md) |
 | 8 | [Docker Security: Hardening, Secrets, Trivy, dan Private Registry](bab-08.md) | 9 | [Laporan Bab 8](3126640053-anifa-tugas/bab-08/laporanpraktikum.md) |
+| 8 | [Docker Security: Hardening, Secrets, Trivy, dan Private Registry dengan Alur HTML](bab-08.md) | 9 | [Laporan Bab 8 Alur HTML](3126640053-anifa-tugas/bab-08%20%alur%20%HTML/laporanpraktikum.md)|
