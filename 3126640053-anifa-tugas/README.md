@@ -1,6 +1,6 @@
-Nama : Anifa Aulia Abdari  
-NRP: 3126640053
+**DAFTAR LAPORAN PRAKTIKUM MATA KULIAH DEVSECOPS**
 
+---
 | Bab | Judul | Minggu | Laporan Praktikum |
 | --- | --- | --- | --- |
 | 1 | [Fondasi Teoretis dan Kerangka Kerja DevSecOps](bab-01.md) | 1 | [Laporan Bab 1](3126640053-anifa-tugas/bab-01/laporanpraktikum.md) |
